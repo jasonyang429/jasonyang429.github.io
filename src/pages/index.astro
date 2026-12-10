@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PublicationList from '../components/PublicationList.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import PostList from '../components/PostList.astro';
+import { Content as Intro } from '../data/intro.md';
+import { loadProfile, loadPublications } from '../lib/data';
+import { getPublished } from '../lib/posts';
+import { Image } from 'astro:assets';
+import photo from '../assets/jason.png';
+import EmailLink from '../components/EmailLink.astro';
+import Icon from '../components/Icon.astro';
+
+// Recent writing is reserved for later: set to true to show the latest posts on the homepage.
+const SHOW_RECENT_WRITING = false;
+const RECENT_POSTS = 3;
+const profile = loadProfile();
+const publications = loadPublications();
+const recent = (await getPublished('blog')).slice(0, RECENT_POSTS);
+const anyEqual = publications.some((pub) => pub.equal_contribution.length > 0);
+---
+
+<Base wide>
+  <section class="hero home-row" id="about">
+    <div class="row-label">
+      <Image
+        class="portrait"
+        src={photo}
+        alt={`Portrait of ${profile.display_name}`}
+        width={320}
+        height={320}
+        loading="eager"
+      />
+    </div>
+    <div>
+      <h1>{profile.display_name}</h1>
+      <p class="tagline">
+        {profile.tagline.split(' · ').map((part) => <span>{part}</span>)}
+      </p>
+      <ul class="links" aria-label="Contact and profiles">
+        {profile.email && <li><EmailLink address={profile.email} /></li>}
+        {
+          profile.links.map((link) => (
+            <li>
+              <a class="contact-link" href={link.url}>
+                {link.icon && <Icon name={link.icon} />}
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="intro">
+        <Intro />
+      </div>
+    </div>
+  </section>
+
+  {
+    SHOW_RECENT_WRITING && recent.length > 0 && (
+      <section id="writing" class="page-section home-row">
+        <div class="row-label">
+          <h2>Recent writing</h2>
+          <a class="label-note" href="/blog/">All posts</a>
+        </div>
+        <PostList entries={recent} base="/blog/" />
+      </section>
+    )
+  }
+
+  <section id="publications" class="page-section home-row">
+    <div class="row-label">
+      <h2>Publications</h2>
+      {anyEqual && <p class="label-note">* Equal contribution</p>}
+    </div>
+    <PublicationList publications={publications} selfName={profile.name} />
+  </section>
+
+  <section id="experience" class="page-section home-row">
+    <div class="row-label">
+      <h2>Experience</h2>
+    </div>
+    <ExperienceList items={profile.experience} />
+  </section>
+
+  <section id="education" class="page-section home-row">
+    <div class="row-label">
+      <h2>Education</h2>
+    </div>
+    <ExperienceList items={profile.education} />
+  </section>
+</Base>

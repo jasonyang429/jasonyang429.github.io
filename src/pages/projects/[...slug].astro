@@ -1,0 +1,37 @@
+---
+// One file builds both /projects/ (only when at least one project exists) and /projects/<id>/.
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Entry from '../../layouts/Entry.astro';
+import PostList from '../../components/PostList.astro';
+import { getPublished } from '../../lib/posts';
+
+type Props = { project: CollectionEntry<'projects'> } | { all: CollectionEntry<'projects'>[] };
+
+export async function getStaticPaths() {
+  const projects = await getPublished('projects');
+  if (projects.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { all: projects } },
+    ...projects.map((project) => ({ params: { slug: project.id }, props: { project } })),
+  ];
+}
+
+const props = Astro.props as Props;
+const rendered = 'project' in props ? await render(props.project) : null;
+---
+
+{
+  'project' in props && rendered ? (
+    <Entry {...props.project.data} headings={rendered.headings}>
+      <rendered.Content />
+    </Entry>
+  ) : (
+    'all' in props && (
+      <Base title="Projects">
+        <h1>Projects</h1>
+        <PostList entries={props.all} base="/projects/" />
+      </Base>
+    )
+  )
+}

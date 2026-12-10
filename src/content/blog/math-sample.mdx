@@ -1,0 +1,40 @@
+---
+title: A sample post with formulas
+date: 2026-12-11
+summary: Checks inline and display math, margin notes, code and tables. Hidden from the built site.
+draft: true
+toc: true
+---
+
+import Sidenote from '../../components/Sidenote.astro';
+
+## Inline and display math
+
+Scaled dot-product attention mixes values $V$ with weights from queries $Q$ and keys $K$.<Sidenote>Vaswani et al., 2017. The $\sqrt{d_k}$ keeps the softmax away from saturation when $d_k$ is large.</Sidenote>
+
+$$
+\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V
+$$
+
+A deliberately long equation, to check that it scrolls instead of overflowing on a phone:
+
+$$
+\mathcal{L}(\theta) = -\frac{1}{N}\sum_{i=1}^{N}\sum_{t=1}^{T_i}\log p_\theta\left(y_{i,t}\mid y_{i,<t}, x_i\right) + \lambda_1\lVert\theta\rVert_2^2 + \lambda_2\sum_{l=1}^{L}\operatorname{KL}\left(q_\phi(z_l\mid x)\,\Vert\,p(z_l)\right)
+$$
+
+## Margin notes and code
+
+A second note shows that numbering continues.<Sidenote>Notes number themselves with a CSS counter.</Sidenote>
+
+```python
+def softmax(x):
+    e = np.exp(x - x.max())
+    return e / e.sum()
+```
+
+### A small table
+
+| Model | Accuracy |
+|---|---|
+| Baseline | 61.2 |
+| Ours | 68.9 |

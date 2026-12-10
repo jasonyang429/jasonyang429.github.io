@@ -1,0 +1,88 @@
+# Newest first within each year. `authors` must spell your name exactly as `name` in profile.yaml.
+# Venue labels: short form without the year (the year heading shows it); add "(Oral)" or "(Spotlight)" only when it applies.
+- title: "Rethinking Molecular Graph Backdoors under Chemistry-aware Admission"
+  url: https://openreview.net/forum?id=Oo98xlurzU
+  year: 2026
+  venue: NeurIPS
+  authors: [Thinh T. H. Nguyen, Sze Jue Yang, Khoa D. Doan, Chee Seng Chan, Kok-Seng Wong]
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2606.23361" }
+    - { label: OpenReview, url: "https://openreview.net/forum?id=Oo98xlurzU" }
+
+- title: "Between Multiple Choice and Open Response: Evaluating LLMs with Option-Free Deterministic Scoring"
+  url: https://aclanthology.org/2026.emnlp-main.844/
+  year: 2026
+  venue: EMNLP Main
+  authors: [Zhong Ken Hew, Sze Jue Yang, Chee Seng Chan]
+  equal_contribution: [Zhong Ken Hew, Sze Jue Yang]
+  links:
+    - { label: paper, url: "https://aclanthology.org/2026.emnlp-main.844/" }
+
+- title: "TriggerCraft: A Reproducible Framework for Physical Backdoor Dataset Synthesis"
+  url: https://arxiv.org/abs/2312.03419
+  year: 2026
+  venue: ACCV
+  authors: [Sze Jue Yang, Chinh D. La, Quang H. Nguyen, Eugene Bagdasarian, Kok-Seng Wong, Chee Seng Chan, Khoa D. Doan]
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2312.03419" }
+    - { label: code, url: "https://github.com/jasonyang429/triggercraft" }
+    - { label: workshop version (ICLR 2025 DATA-FM), url: "https://openreview.net/forum?id=Nn3kKQDsw8" }
+
+- title: "Think Fast, Plan Selectively: Adaptive Deliberation for Efficient Data-Driven MPC"
+  url: https://arxiv.org/abs/2609.32591
+  year: 2026
+  venue: Preprint
+  authors: [Yi Xian Goh, Sze Jue Yang, Hao Luan]
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2609.32591" }
+
+- title: "Banking Done Right: Redefining Retail Banking with Language-Centric AI"
+  url: https://aclanthology.org/2025.emnlp-industry.45/
+  year: 2025
+  venue: EMNLP Industry Track
+  authors: [Xin Jie Chua, Jeraelyn Ming Li Tan, Jia Xuan Tan, Soon Chang Poh, Yi Xian Goh, Debbie Hui Tian Choong, Chee Mun Foong, Sze Jue Yang, Chee Seng Chan]
+  links:
+    - { label: paper, url: "https://aclanthology.org/2025.emnlp-industry.45/" }
+    - { label: arXiv, url: "https://arxiv.org/abs/2510.07645" }
+
+- title: "FLAT: Revealing Hidden Latent-Conditioned Backdoor Failures in Federated Learning"
+  url: https://arxiv.org/abs/2508.04064
+  year: 2025
+  venue: Preprint
+  authors: [Tuan Nguyen, Sze Jue Yang, Khoa D. Doan, Chee Seng Chan, Kok-Seng Wong]
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2508.04064" }
+
+- title: "MyCulture: Exploring Malaysia's Diverse Culture under Low-Resource Language Constraints"
+  url: https://arxiv.org/abs/2508.05429
+  year: 2025
+  venue: Preprint
+  authors: [Zhong Ken Hew, Jia Xin Low, Sze Jue Yang, Chee Seng Chan]
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2508.05429" }
+
+- title: "MalayMMLU: A Multitask Benchmark for the Low-Resource Malay Language"
+  url: https://aclanthology.org/2024.findings-emnlp.36/
+  year: 2024
+  venue: EMNLP Findings
+  authors: [Soon Chang Poh, Sze Jue Yang, Jeraelyn Ming Li Tan, Lawrence Leroy Tze Yao Chieng, Jia Xuan Tan, Zhenyu Yu, Chee Mun Foong, Chee Seng Chan]
+  equal_contribution: [Soon Chang Poh, Sze Jue Yang]
+  links:
+    - { label: paper, url: "https://aclanthology.org/2024.findings-emnlp.36/" }
+
+- title: "A Deep Learning-Based Pipeline for Analyzing the Influences of Interfacial Mechanochemical Microenvironments on Spheroid Invasion Using Differential Interference Contrast Microscopic Images"
+  url: https://doi.org/10.1016/j.mtbio.2023.100820
+  year: 2023
+  venue: Materials Today Bio
+  authors: [Thi Kim Ngan Ngo, Sze Jue Yang, Bin-Hsu Mao, Thi Kim Mai Nguyen, Qi Ding Ng, Yao-Lung Kuo, Jui-Hung Tsai, Shier Nee Saw, Ting-Yuan Tu]
+  equal_contribution: [Thi Kim Ngan Ngo, Sze Jue Yang]
+  links:
+    - { label: paper, url: "https://doi.org/10.1016/j.mtbio.2023.100820" }
+
+- title: "Everyone Can Attack: Repurpose Lossy Compression as a Natural Backdoor Attack"
+  url: https://arxiv.org/abs/2308.16684
+  year: 2023
+  venue: Preprint
+  authors: [Sze Jue Yang, Quang Nguyen, Chee Seng Chan, Khoa D. Doan]
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2308.16684" }

@@ -1,0 +1,48 @@
+# `name` must match how you appear in publication author lists; it is shown in bold there.
+name: Sze Jue Yang
+display_name: Sze Jue (Jason) Yang
+tagline: Lead Researcher at YTL AI Labs · Master's student at Universiti Malaya
+description: Research on trustworthy AI (the security and alignment of machine learning systems, including backdoor attacks and defenses) and sovereign large language models for Malaysia (ILMU).
+
+# Shown as the first link. The built page stores it encoded and decodes it on click, so simple scrapers miss it.
+email: szejue.yang@gmail.com
+
+links:
+  - label: Google Scholar
+    icon: scholar
+    url: https://scholar.google.com/citations?user=wvhSS-kAAAAJ
+  - label: GitHub
+    icon: github
+    url: https://github.com/jasonyang429
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/jasonyang429/
+
+# tagline: separate roles with " · "; each shows on its own line.
+# Leave `end` out for a current role; it shows as "Present".
+# Confirmed: YTL AI Labs (from Mar 2024), VinUniversity end year. DRAFT: other years are estimates.
+experience:
+  - title: Lead Researcher
+    org: YTL AI Labs
+    location: Malaysia
+    start: "2024"
+    note: Developing ILMU, Malaysia's sovereign large language model.
+  - title: Research Assistant
+    org: VinUniversity
+    location: Vietnam
+    start: "2023"
+    end: "2024"
+    note: Advised by Prof. Khoa D. Doan.
+
+education:
+  - title: Master's degree
+    org: Universiti Malaya
+    location: Malaysia
+    start: "2025"
+    note: Advised by Prof. Chee Seng Chan.
+  - title: Bachelor's degree, Computer Science
+    org: Universiti Malaya
+    location: Malaysia
+    start: "2019"
+    end: "2023"
+    note: Advised by Prof. Chee Seng Chan.

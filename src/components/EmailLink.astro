@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+
+// Renders an Email link without putting the address in the HTML.
+// The address is stored base64-encoded and reversed, and turned into a mailto: link on first interaction.
+interface Props {
+  address: string;
+  label?: string;
+}
+
+const { address, label = 'Email' } = Astro.props;
+const encoded = Buffer.from(address, 'utf8').toString('base64').split('').reverse().join('');
+---
+
+<a class="contact-link" href="#" data-email={encoded} rel="nofollow"><Icon name="mail" />{label}</a>
+
+<script>
+  const decode = (value: string) => atob(value.split('').reverse().join(''));
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-email]')) {
+    const reveal = () => {
+      const encoded = link.dataset.email;
+      if (encoded) link.href = `mailto:${decode(encoded)}`;
+    };
+    // Set the real href just before it is used, so clicking, middle-clicking and copying all work.
+    link.addEventListener('pointerdown', reveal);
+    link.addEventListener('focus', reveal);
+    link.addEventListener('click', reveal);
+  }
+</script>

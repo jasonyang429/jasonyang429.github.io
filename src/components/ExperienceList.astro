@@ -1,0 +1,26 @@
+---
+import type { Period } from '../lib/schemas';
+
+interface Props {
+  items: Period[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="timeline">
+  {
+    items.map((item) => (
+      <li>
+        <span class="when">
+          {item.start} – {item.end ?? 'Present'}
+        </span>
+        <div>
+          <p class="role">{item.title}</p>
+          <p class="org">{item.location ? `${item.org}, ${item.location}` : item.org}</p>
+          {item.note && <p class="note">{item.note}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ul>
