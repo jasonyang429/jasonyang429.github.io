@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/inter';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { loadProfile } from '../lib/data';
+import { getPublished } from '../lib/posts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** false for pages search engines should skip, such as the 404 page */
+  indexable?: boolean;
+  /** true for the homepage: a left column for section headings beside the content */
+  wide?: boolean;
+}
+
+const profile = loadProfile();
+const { title, description = profile.description, indexable = true, wide = false } = Astro.props;
+const pageTitle = title ? `${title} · ${profile.display_name}` : profile.display_name;
+const path = Astro.url.pathname;
+const hasProjects = (await getPublished('projects')).length > 0;
+const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {indexable ? <link rel="canonical" href={new URL(path, Astro.site)} /> : <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/">Jason Yang</a>
+      <nav aria-label="Main">
+        <a href="/#publications" data-section="publications">Publications</a>
+        <a href="/#experience" data-section="experience">Experience</a>
+        <a href="/blog/" aria-current={current('/blog')}>Blog</a>
+        {hasProjects && <a href="/projects/" aria-current={current('/projects')}>Projects</a>}
+      </nav>
+    </header>
+    <main class:list={{ wide }}>
+      <slot />
+    </main>
+    <footer class:list={["site-footer", { wide }]}>© {new Date().getFullYear()} {profile.name}</footer>
+    <script>
+      // Header: show a divider once the page is scrolled.
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Highlight the nav link of the homepage section currently in view.
+      const links = document.querySelectorAll<HTMLAnchorElement>('.site-header a[data-section]');
+      const sections = [...links]
+        .map((link) => document.getElementById(link.dataset.section ?? ''))
+        .filter((section): section is HTMLElement => section !== null);
+      if (sections.length > 0) {
+        const visible = new Set<string>();
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) visible.add(entry.target.id);
+              else visible.delete(entry.target.id);
+            }
+            const active = sections.find((section) => visible.has(section.id))?.id;
+            for (const link of links) link.classList.toggle('is-active', link.dataset.section === active);
+          },
+          { rootMargin: '-30% 0px -60% 0px' },
+        );
+        for (const section of sections) observer.observe(section);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPublished } from '../../lib/posts';
+
+const posts = await getPublished('blog');
+---
+
+<Base title="Blog">
+  <h1>Blog</h1>
+  {posts.length > 0 ? <PostList entries={posts} base="/blog/" /> : <p class="muted">No posts yet.</p>}
+</Base>

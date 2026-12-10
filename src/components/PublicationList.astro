@@ -1,0 +1,58 @@
+---
+import { authorViews, groupByYear } from '../lib/publications';
+import type { Publication } from '../lib/schemas';
+
+interface Props {
+  publications: Publication[];
+  selfName: string;
+}
+
+const { publications, selfName } = Astro.props;
+const groups = groupByYear(publications);
+---
+
+<div class="pubs">
+{
+  groups.map((group) => (
+    <section class="pub-group" aria-label={`Publications from ${group.year}`}>
+      <h3 class="pub-year">{group.year}</h3>
+      <ol class="pub-list">
+        {group.items.map((pub) => {
+          const authors = authorViews(pub, selfName);
+          return (
+            <li class="pub">
+              <a class="pub-title" href={pub.url}>
+                {pub.title}
+              </a>
+              <p class="pub-authors">
+                {authors.map((a, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    {a.isSelf ? (
+                      <strong>
+                        {a.name}
+                        {a.isEqual && '*'}
+                      </strong>
+                    ) : (
+                      <>
+                        {a.name}
+                        {a.isEqual && '*'}
+                      </>
+                    )}
+                  </>
+                ))}
+              </p>
+              <p class="pub-meta">
+                <span class="pub-venue">{pub.venue}</span>
+                {pub.links.map((link) => (
+                  <a href={link.url}>{link.label}</a>
+                ))}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  ))
+}
+</div>

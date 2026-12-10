@@ -1,0 +1,42 @@
+---
+import type { MarkdownHeading } from 'astro';
+import Base from './Base.astro';
+import { formatDate } from '../lib/format';
+
+interface Props {
+  title: string;
+  date: Date;
+  summary: string;
+  toc: boolean;
+  headings: MarkdownHeading[];
+}
+
+const { title, date, summary, toc, headings } = Astro.props;
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<Base title={title} description={summary}>
+  <article>
+    <header class="entry-header">
+      <h1>{title}</h1>
+      <p class="meta"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+    </header>
+    {
+      toc && tocItems.length > 0 && (
+        <nav class="toc" aria-label="Contents">
+          <p class="label">Contents</p>
+          <ol>
+            {tocItems.map((h) => (
+              <li class={`depth-${h.depth}`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Base>

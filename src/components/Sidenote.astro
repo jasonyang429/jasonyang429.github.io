@@ -1,0 +1,6 @@
+---
+// Usage in .mdx: text<Sidenote>Margin note text.</Sidenote> continues.
+// Numbering comes from the CSS counter on `.prose`, so notes never need manual numbers.
+---
+
+<span class="sidenote-ref" aria-hidden="true"></span><span class="sidenote" role="note"><slot /></span>
