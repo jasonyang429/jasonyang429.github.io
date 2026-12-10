@@ -12,19 +12,41 @@ const { address, label = 'Email' } = Astro.props;
 const encoded = Buffer.from(address, 'utf8').toString('base64').split('').reverse().join('');
 ---
 
-<a class="contact-link" href="#" data-email={encoded} rel="nofollow"><Icon name="mail" />{label}</a>
+<a class="contact-link" href="#" data-email={encoded} rel="nofollow"
+  ><Icon name="mail" /><span class="email-label">{label}</span></a
+><span class="visually-hidden" role="status" aria-live="polite" data-email-status></span>
 
 <script>
   const decode = (value: string) => atob(value.split('').reverse().join(''));
+  const COPIED_MS = 2500;
 
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-email]')) {
+    const address = () => decode(link.dataset.email ?? '');
+    const status = link.nextElementSibling;
     const reveal = () => {
-      const encoded = link.dataset.email;
-      if (encoded) link.href = `mailto:${decode(encoded)}`;
+      link.href = `mailto:${address()}`;
     };
-    // Set the real href just before it is used, so clicking, middle-clicking and copying all work.
+    // Set the real href just before it is used, so clicking, middle-clicking and copying the link all work.
     link.addEventListener('pointerdown', reveal);
     link.addEventListener('focus', reveal);
-    link.addEventListener('click', reveal);
+
+    // mailto: does nothing when no mail app is set up, so the click also shows the address and copies it.
+    link.addEventListener('click', async () => {
+      reveal();
+      const label = link.querySelector('.email-label');
+      if (label) label.textContent = address();
+      try {
+        await navigator.clipboard.writeText(address());
+        link.dataset.copied = '';
+        if (status) status.textContent = 'Email address copied';
+        setTimeout(() => {
+          delete link.dataset.copied;
+          if (status) status.textContent = '';
+        }, COPIED_MS);
+      } catch {
+        // Copying can be blocked by the browser; the address is still shown on the button.
+        if (status) status.textContent = 'Email address shown on the button';
+      }
+    });
   }
 </script>
