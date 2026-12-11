@@ -1,5 +1,5 @@
 ---
-import { authorViews, groupByYear } from '../lib/publications';
+import { authorViews, extraLinks, groupByYear } from '../lib/publications';
 import type { Publication } from '../lib/schemas';
 
 interface Props {
@@ -44,7 +44,7 @@ const groups = groupByYear(publications);
               </p>
               <p class="pub-meta">
                 <span class="pub-venue">{pub.venue}</span>
-                {pub.links.map((link) => (
+                {extraLinks(pub).map((link) => (
                   <a href={link.url}>{link.label}</a>
                 ))}
               </p>

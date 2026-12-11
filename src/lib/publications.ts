@@ -1,4 +1,4 @@
-import type { Publication } from './schemas';
+import type { Link, Publication } from './schemas';
 
 export interface AuthorView {
   name: string;
@@ -17,6 +17,13 @@ export function authorViews(pub: Publication, selfName: string): AuthorView[] {
     isSelf: name === selfName,
     isEqual: pub.equal_contribution.includes(name),
   }));
+}
+
+const sameAddress = (a: string, b: string) => a.replace(/\/+$/, '') === b.replace(/\/+$/, '');
+
+/** Links to show as buttons: everything except links to the same page as the title (code, project page, other versions). */
+export function extraLinks(pub: Publication): Link[] {
+  return pub.links.filter((link) => !sameAddress(link.url, pub.url));
 }
 
 export function groupByYear(pubs: readonly Publication[]): YearGroup[] {
