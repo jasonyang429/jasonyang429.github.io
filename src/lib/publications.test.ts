@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { authorViews, groupByYear } from './publications';
+import { authorViews, extraLinks, groupByYear } from './publications';
 import type { Publication } from './schemas';
 
 const pub = (title: string, year: number, extra: Partial<Publication> = {}): Publication => ({
@@ -34,5 +34,21 @@ describe('groupByYear', () => {
 
   it('returns no groups for no publications', () => {
     expect(groupByYear([])).toEqual([]);
+  });
+});
+
+describe('extraLinks', () => {
+  it('drops links that repeat the title link and keeps the rest in order', () => {
+    const links = [
+      { label: 'paper', url: 'https://example.com' },
+      { label: 'code', url: 'https://github.com/x/y' },
+      { label: 'workshop version', url: 'https://openreview.net/forum?id=z' },
+    ];
+    expect(extraLinks(pub('P', 2026, { links })).map((l) => l.label)).toEqual(['code', 'workshop version']);
+  });
+
+  it('treats a trailing slash as the same address', () => {
+    const links = [{ label: 'paper', url: 'https://example.com/' }];
+    expect(extraLinks(pub('P', 2026, { links }))).toEqual([]);
   });
 });
