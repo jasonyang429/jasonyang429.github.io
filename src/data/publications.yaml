@@ -1,13 +1,14 @@
 # Newest first within each year. `authors` must spell your name exactly as `name` in profile.yaml.
 # Venue labels: short form without the year (the year heading shows it); add "(Oral)" or "(Spotlight)" only when it applies.
+# Links: one link to the paper. Use the venue's official version ("paper") when it exists; otherwise arXiv.
+# When the official version comes out (e.g. ACCV proceedings), replace the arXiv link and `url` with it.
 - title: "Rethinking Molecular Graph Backdoors under Chemistry-aware Admission"
   url: https://openreview.net/forum?id=Oo98xlurzU
   year: 2026
   venue: NeurIPS
   authors: [Thinh T. H. Nguyen, Sze Jue Yang, Khoa D. Doan, Chee Seng Chan, Kok-Seng Wong]
   links:
-    - { label: arXiv, url: "https://arxiv.org/abs/2606.23361" }
-    - { label: OpenReview, url: "https://openreview.net/forum?id=Oo98xlurzU" }
+    - { label: paper, url: "https://openreview.net/forum?id=Oo98xlurzU" }
 
 - title: "Between Multiple Choice and Open Response: Evaluating LLMs with Option-Free Deterministic Scoring"
   url: https://aclanthology.org/2026.emnlp-main.844/
@@ -43,7 +44,6 @@
   authors: [Xin Jie Chua, Jeraelyn Ming Li Tan, Jia Xuan Tan, Soon Chang Poh, Yi Xian Goh, Debbie Hui Tian Choong, Chee Mun Foong, Sze Jue Yang, Chee Seng Chan]
   links:
     - { label: paper, url: "https://aclanthology.org/2025.emnlp-industry.45/" }
-    - { label: arXiv, url: "https://arxiv.org/abs/2510.07645" }
 
 - title: "FLAT: Revealing Hidden Latent-Conditioned Backdoor Failures in Federated Learning"
   url: https://arxiv.org/abs/2508.04064
