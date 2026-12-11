@@ -1,6 +1,6 @@
-I'm Jason. My research focuses on **trustworthy AI**, in particular the security and alignment of machine learning systems. I also work on **sovereign large language models for Malaysia**.
+My research focuses on **trustworthy AI**, in particular the security and alignment of machine learning systems. I also work on **sovereign large language models for Malaysia**.
 
-I'm a master's student at Universiti Malaya, advised by [Prof. Chee Seng Chan](http://cs-chan.com), and a lead researcher at [YTL AI Labs](https://www.ytlailabs.com/), where I help develop **ILMU**, Malaysia's sovereign language model. Before this, I was a research assistant with [Prof. Khoa D. Doan](https://khoadoan.me) at VinUniversity, Hanoi, Vietnam.
+I'm a master's student at Universiti Malaya, Malaysia, advised by [Prof. Chee Seng Chan](http://cs-chan.com), and a lead researcher at [YTL AI Labs](https://www.ytlailabs.com/), where I help develop **ILMU**, Malaysia's sovereign language model. Before this, I was a research assistant with [Prof. Khoa D. Doan](https://khoadoan.me) at VinUniversity, Hanoi, Vietnam.
 
 My research interests include:
 
