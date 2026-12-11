@@ -11,8 +11,4 @@ export default defineConfig({
     rehypePlugins: [rehypeKatex],
     shikiConfig: { theme: 'github-light' },
   },
-  redirects: {
-    '/cv': '/#experience',
-    '/publications': '/#publications',
-  },
 });

@@ -1,7 +1,7 @@
 # jasonyang429.github.io
 
 Personal site, built with [Astro](https://astro.build) and deployed to GitHub Pages by `.github/workflows/deploy.yml`
-on every push to `master`.
+on every push to `main`.
 
 ## Run locally
 

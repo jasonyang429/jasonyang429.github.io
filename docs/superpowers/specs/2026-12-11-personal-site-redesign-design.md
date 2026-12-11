@@ -1,12 +1,12 @@
 # Personal site redesign — design
 
 Date: 2026-12-11
-Status: approved in chat, pending review of this written spec
+Status: implemented
 
 ## Goal
 
-Replace the al-folio Jekyll template at `jasonyang429.github.io` with a small, hand-built site in a minimal,
-text-first style inspired by Thinking Machines Lab (layout and restraint only; none of their branding, fonts or
+A small, hand-built personal site at `jasonyang429.github.io` in a minimal, text-first style inspired by
+Thinking Machines Lab (layout and restraint only; none of their branding, fonts or
 logo). The site must render formulas well, because the blog will hold research notes and explainers.
 
 ## Decisions
@@ -15,10 +15,9 @@ logo). The site must render formulas well, because the blog will hold research n
 |---|---|
 | Framework | Astro, static output |
 | Formulas | `remark-math` + `rehype-katex`, rendered at build time; KaTeX CSS bundled |
-| Hosting | GitHub Pages, deployed by a GitHub Actions workflow on push to `master` |
+| Hosting | GitHub Pages, deployed by a GitHub Actions workflow on push to `main` |
 | Theme | Light only (no dark theme or theme switch) |
 | Fonts | Source Serif 4 (body), Inter (nav, meta, labels); self-hosted through Fontsource |
-| Old site | All al-folio/Jekyll files removed on the branch; git history keeps them |
 
 ## Pages and routes
 
@@ -29,7 +28,6 @@ logo). The site must render formulas well, because the blog will hold research n
 | `/blog/<slug>/` | Post: centred title, date, body with formulas, margin notes, optional table of contents, figures, highlighted code |
 | `/projects/<slug>/` | Project page, same layout as a post |
 | `/projects/` | Index of projects; exists only when at least one project exists |
-| `/cv/`, `/publications/` | Redirect pages to `/#experience` and `/#publications` |
 | `/404` | Plain not-found page |
 
 The nav shows: Blog, and Projects only when at least one non-draft project exists. The name in the header links home.
@@ -51,7 +49,7 @@ The nav shows: Blog, and Projects only when at least one non-draft project exist
 
 | File | Holds |
 |---|---|
-| `src/data/publications.yaml` | One entry per paper: `title`, `url`, `year`, `venue` (short form, e.g. `EMNLP 2026 Main`), `authors` (list), `equal_contribution` (list of author names, optional), `links` (list of `{label, url}`) |
+| `src/data/publications.yaml` | One entry per paper: `title`, `url`, `year`, `venue` (short form without the year, e.g. `EMNLP Main`), `authors` (list), `equal_contribution` (list of author names, optional), `links` (list of `{label, url}`) |
 | `src/data/profile.yaml` | `name` (as it appears in author lists), `display_name`, `tagline` (roles separated by ` · `, one per line), `description` (meta description), `links`, `experience` and `education` (each: `title`, `org`, `start`, optional `end`, optional `note`) |
 | `src/data/intro.md` | Homepage intro, in Markdown |
 | `src/content/blog/*.md(x)` | Frontmatter: `title`, `date`, `summary`, `draft` (default false), `toc` (default false) |
@@ -67,29 +65,19 @@ first, keeping file order within a year.
 
 Margin notes are an MDX component (`<Sidenote>`) used in `.mdx` files; plain `.md` posts can still use formulas.
 
-## Content to carry over
-
-- The 10 publications from `_data/cv.yml` on this branch, with the short venue names and the equal-contribution mark
-  on "Between Multiple Choice and Open Response".
-- The profile photo, moved to `src/assets/jason.png` and shown as a round portrait beside the intro (above it on phones), resized and converted to WebP by `astro:assets`.
-- Intro and experience: drafted from the user's LinkedIn and confirmed by the user. The intro follows the original bio
-  (research assistant with Khoa D. Doan at VinUniversity; previously advised by Chee Seng Chan at Universiti Malaya;
-  interests in backdoor attacks and defenses, and watermarking), leads with security and trustworthy AI, and adds
-  sovereign LLMs for Malaysia as the secondary thread.
-- Not carried over: al-folio demo posts, demo projects, news items, `resume.json`, `papers.bib`.
-
 ## Deployment
 
-- `.github/workflows/deploy.yml` runs the official Astro GitHub Pages action on push to `master` and on manual
-  dispatch. The old al-folio workflows are removed.
+- `.github/workflows/deploy.yml` runs the official Astro GitHub Pages action on push to `main` and on manual
+  dispatch.
+- The repository's default branch is `main`.
 - The user switches the repository's Pages source to "GitHub Actions" (Settings → Pages). This is the user's setting
   to change; the site does not deploy until it is done.
 
-## Checks before merge
+## Checks before deploying
 
 1. `astro check` and `astro build` pass with no errors.
 2. A link check over the built site: internal links resolve; external publication links return 200.
 3. A draft sample post with inline and display formulas, a long equation, margin notes, a figure and code; inspected
-   in the browser at desktop width and at 375px, in light and dark themes. Long equations must not overflow.
+   in the browser at desktop width and at 375px. Long equations must not overflow.
 4. Every page previewed in the browser pane before the branch is merged.
 5. A small unit test for the publication author formatting (bolding, equal-contribution marks, sort order).
