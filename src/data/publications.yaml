@@ -3,6 +3,12 @@
 # `url` (the title link): the venue's official version when it exists, otherwise arXiv.
 #   When the official version comes out (e.g. ACCV proceedings), replace the arXiv `url` with it.
 # `links` (buttons): only extras such as code, a project page or another version; not the paper itself.
+- title: "Think Fast, Plan Selectively: Adaptive Deliberation for Efficient Data-Driven MPC"
+  url: https://arxiv.org/abs/2609.32591  # switch to the ICLR OpenReview page once it is public
+  year: 2027
+  venue: ICLR
+  authors: [Yi Xian Goh, Sze Jue Yang, Hao Luan]
+
 - title: "Rethinking Molecular Graph Backdoors under Chemistry-aware Admission"
   url: https://openreview.net/forum?id=Oo98xlurzU
   year: 2026
@@ -24,12 +30,6 @@
   links:
     - { label: code, url: "https://github.com/jasonyang429/triggercraft" }
     - { label: workshop version (ICLR 2025 DATA-FM), url: "https://openreview.net/forum?id=Nn3kKQDsw8" }
-
-- title: "Think Fast, Plan Selectively: Adaptive Deliberation for Efficient Data-Driven MPC"
-  url: https://arxiv.org/abs/2609.32591
-  year: 2026
-  venue: Preprint
-  authors: [Yi Xian Goh, Sze Jue Yang, Hao Luan]
 
 - title: "Banking Done Right: Redefining Retail Banking with Language-Centric AI"
   url: https://aclanthology.org/2025.emnlp-industry.45/
